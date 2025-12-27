@@ -1,0 +1,73 @@
+# Default configuration for RAG Browser
+
+app:
+  name: "RAG Browser"
+  version: "0.1.0"
+  max_search_results: 20
+  max_selected_pages: 5
+  max_conversation_history: 100  # Message limit in conversation history
+
+search:
+  engine: "duckduckgo"
+  timeout: 10
+  region: "wt-wt"  # Worldwide
+  safe_search: "moderate"
+
+scraping:
+  timeout: 10
+  max_retries: 2
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  delay_between_requests: 0.5  # seconds
+
+llm:
+  provider: "ollama"  # ollama, openai, anthropic
+  temperature: 0.7
+  max_tokens: 2000
+
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3.2:latest"
+    timeout: 60
+
+  openai:
+    model: "gpt-4o-mini"
+    timeout: 60
+
+  anthropic:
+    model: "claude-sonnet-4-20250514"
+    timeout: 60
+
+embeddings:
+  provider: "sentence-transformers"
+  model: "all-MiniLM-L6-v2"
+  batch_size: 32
+
+rag:
+  chunk_size: 1000
+  chunk_overlap: 200
+  top_k_retrieval: 10
+  top_k_rerank: 5
+  relevance_threshold: 0.2
+
+  prompts:
+    system: |
+      You are an assistant that answers questions based solely on the provided documents.
+      If the answer is not in the documents, state it clearly.
+      Cite your sources when relevant.
+
+    user_template: |
+      Question: {query}
+
+      Reference documents:
+      {context}
+
+      Answer:
+
+vector_store:
+  type: "faiss"
+  index_type: "IndexFlatL2"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: null  # Set a path to log to a file
